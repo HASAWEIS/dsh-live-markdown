@@ -38,5 +38,14 @@
     "live-preview",
     "vditor"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HASAWEIS/dsh-live-markdown.git"
+  },
+  "homepage": "https://github.com/HASAWEIS/dsh-live-markdown#readme",
+  "bugs": {
+    "url": "https://github.com/HASAWEIS/dsh-live-markdown/issues"
+  },
+  "author": "HASAWEI"
 }

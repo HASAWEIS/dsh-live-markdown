@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Syntax check (host + client halves)
+        run: |
+          node --check lib/index.js
+          node --check lib/client.js
+
+      - name: Check bundle id matches the package name
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          grep -q "id: '$NAME'" lib/client.js
+          echo "bundle id ok: $NAME"
+
+      - name: Check no vendor-Typora leftovers
+        run: |
+          ! grep -rn "typora-tab" lib package.json cordis.patch.yml
+
+      - name: Check required notices
+        run: |
+          test -f LICENSE
+          test -f THIRD_PARTY_LICENSES.md
+          grep -q "Mulan" THIRD_PARTY_LICENSES.md
+
+      - name: Package dry run
+        run: npm pack --dry-run

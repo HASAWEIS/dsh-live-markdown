@@ -4,6 +4,8 @@
 
 体验接近 Typora 的即时渲染（IR）模式，但这是一个独立的开源插件，与 Typora / APPMakes 无任何关联。
 
+[English README](./README_EN.md) · [![CI](https://github.com/HASAWEIS/dsh-live-markdown/actions/workflows/ci.yml/badge.svg)](https://github.com/HASAWEIS/dsh-live-markdown/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
 - **即时渲染（IR）**：标题 / 加粗 / 列表 / 引用 / 表格 / 代码块按渲染态呈现，语法标记悬停才显示。
 - **源码模式**：一个按钮切到纯 Markdown 源码，切回来内容不丢。
 - **⌘/Ctrl + S 保存**：写入前做 mtime 校验，磁盘被别人改过会提示「重新加载 / 仍然覆盖」，不会静默覆盖。
