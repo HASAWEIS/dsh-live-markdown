@@ -1,0 +1,8 @@
+# dsh-live-markdown bundle patch
+#
+# Mounts the plugin row. The row id doubles as the client bundle id the
+# client-modules service resolves (`client-modules` looks the package up by
+# entry name), so keep id and name identical.
+- insert:
+    - id: dsh-live-markdown
+      name: 'dsh-live-markdown'

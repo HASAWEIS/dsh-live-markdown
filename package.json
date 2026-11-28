@@ -1,0 +1,42 @@
+{
+  "name": "dsh-live-markdown",
+  "version": "0.1.0",
+  "description": "Live (instant-rendering) Markdown page for the DSH right Sidebar — dsh-better-sidebar companion. WYSIWYG IR editor, workspace file picker, mtime-guarded save.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "assets",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_LICENSES.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "dsh-better-sidebar": ">=0.20.0"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "better-sidebar",
+    "markdown",
+    "wysiwyg",
+    "live-preview",
+    "vditor"
+  ],
+  "license": "MIT"
+}
