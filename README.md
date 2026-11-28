@@ -4,7 +4,7 @@
 
 体验接近 Typora 的即时渲染（IR）模式，但这是一个独立的开源插件，与 Typora / APPMakes 无任何关联。
 
-[English README](./README_EN.md) · [![CI](https://github.com/HASAWEIS/dsh-live-markdown/actions/workflows/ci.yml/badge.svg)](https://github.com/HASAWEIS/dsh-live-markdown/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[English README](./README_EN.md) · [![CI](https://github.com/HASAWEIS/dsh-live-markdown/actions/workflows/ci.yml/badge.svg)](https://github.com/HASAWEIS/dsh-live-markdown/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/dsh-live-markdown.svg)](https://www.npmjs.com/package/dsh-live-markdown) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 - **即时渲染（IR）**：标题 / 加粗 / 列表 / 引用 / 表格 / 代码块按渲染态呈现，语法标记悬停才显示。
 - **源码模式**：一个按钮切到纯 Markdown 源码，切回来内容不丢。
@@ -33,12 +33,23 @@ cordis.patch.yml bundle 补丁（插入一行 loader entry）
 ## 安装
 
 ```bash
+dsh plugin --profile web add dsh-live-markdown
+```
+
+然后刷新页面，右侧栏 `+` 菜单里会多出 **Markdown**。
+
+<details>
+<summary>手动安装（不走 npm）</summary>
+
+```bash
 ln -s /path/to/dsh-live-markdown ~/.dsh/profiles/web/node_modules/dsh-live-markdown
 # 然后在 ~/.dsh/profiles/web/cordis.patch.yml 末尾追加：
 # - insert:
 #     - id: dsh-live-markdown
 #       name: 'dsh-live-markdown'
 ```
+
+</details>
 
 DSH 会 watch 这个 patch 文件并热挂载；浏览器刷新页面后，右侧栏 `+` 菜单里出现 **Markdown**。
 卸载：删掉 patch 里那一行，重启 `dsh web`。

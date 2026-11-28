@@ -33,12 +33,22 @@ Every request goes through the same `ctx.connection.requestRejection()` admissio
 ## Install
 
 ```bash
+dsh plugin --profile web add dsh-live-markdown
+```
+
+Then refresh the page; **Markdown** appears in the right Sidebar's `+` menu.
+
+<details><summary>Manual install</summary>
+
+```bash
 ln -s /path/to/dsh-live-markdown ~/.dsh/profiles/web/node_modules/dsh-live-markdown
 # then append to ~/.dsh/profiles/web/cordis.patch.yml:
 # - insert:
 #     - id: dsh-live-markdown
 #       name: 'dsh-live-markdown'
 ```
+
+</details>
 
 DSH watches that patch file and mounts the plugin live; refresh the page and **Markdown** shows up in the right Sidebar's `+` menu.
 Uninstall: drop the entry and restart `dsh web`.
