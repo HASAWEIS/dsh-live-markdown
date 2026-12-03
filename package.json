@@ -1,6 +1,6 @@
 {
   "name": "dsh-live-markdown",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Live (instant-rendering) Markdown page for the DSH right Sidebar — dsh-better-sidebar companion. WYSIWYG IR editor, workspace file picker, mtime-guarded save.",
   "type": "module",
   "main": "lib/index.js",
