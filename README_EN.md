@@ -11,6 +11,7 @@ The interaction follows Typora's instant-rendering (IR) style, but this is an in
 - **⌘/Ctrl + S save** with an mtime check — if the file changed on disk you get "reload / overwrite anyway" instead of a silent overwrite.
 - **Click a file, get the editor**: registers a `.md/.markdown/.mdown/.mkd/.mdx` file viewer (priority 20, above the built-in read-only preview), so the file tree, file search and Markdown links in chat all land in the editor. Turn the `Markdown` viewer off in Side-card settings to fall back.
 - **Workspace file list**: the full `+ → Markdown` page scans the session workspace for Markdown/text files with search and a manual path box.
+- **Reload from disk**: the refresh button in the header re-reads the open file (image URLs carry a `v=<mtime>` version, so a replaced image updates too); a dirty buffer asks first — "reload anyway" or "cancel".
 - **Local images render**: `![](./img/x.png)` and `![](/abs/path.png)` resolve through the `/md-live/media` route against the session workspace (CJK and spaces included); the `src` attribute is left untouched, so saving never rewrites the reference.
 - **Offline**: Vditor + Lute + highlight.js + KaTeX are vendored — no CDN requests.
 - **Remembers where you were**: per-session last file and mode, restored after a reload.
